@@ -12,11 +12,11 @@ from ml.risk_model import RiskModel
 from services import geo, osm, routing, safety
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-UPLOADS = os.path.join(BASE, "uploads")
+UPLOADS = os.environ.get("UPLOAD_DIR") or os.path.join(BASE, "uploads")
 os.makedirs(UPLOADS, exist_ok=True)
 app = Flask(__name__)
 app.config.update(SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32), MAX_CONTENT_LENGTH=5 * 1024 * 1024,
-                  SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
+                  SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")))
 app.teardown_appcontext(db.close_db)
 db.init_db()
 model = RiskModel()
