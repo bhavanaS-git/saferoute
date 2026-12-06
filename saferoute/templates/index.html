@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeRoute Bengaluru – Walk Smart. Walk Safe.</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- WELCOME -->
+<section id="view-welcome" class="view center-screen">
+  <div class="hero">
+    <svg class="logo" viewBox="0 0 64 72"><path d="M32 3 6 13v22c0 17 11 29 26 34 15-5 26-17 26-34V13z" fill="#0b1a3d" stroke="#e8f0ff" stroke-width="3"/><circle cx="33" cy="22" r="4.5" fill="#e8f0ff"/><path d="M30 30l-6 14m6-14 8 6 6 2m-14 0 6 7-2 12m2-19-8 19" stroke="#e8f0ff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+    <h1>SafeRoute <span>Bengaluru</span></h1>
+    <p class="tag">Walk Smart. Walk Safe.</p>
+    <p class="lede">Compare walking routes by lighting, footpath condition, accident history and public reports, then take the one with the lowest risk.</p>
+    <div class="row"><button class="btn coral" data-go="login">Log in</button><button class="btn ghost" data-go="register">Create account</button></div>
+  </div>
+</section>
+
+<!-- AUTH -->
+<section id="view-auth" class="view center-screen" hidden>
+  <div class="card auth">
+    <h2 id="auth-title">Log in</h2>
+    <form id="form-login" data-form="login">
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn coral wide">Log in</button>
+      <p class="links"><a href="#" data-go="forgot">Forgot password?</a> <a href="#" data-go="register">Create account</a></p>
+    </form>
+    <form id="form-register" data-form="register" hidden>
+      <label>Full name<input name="name" autocomplete="name" required minlength="2"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Password (8+ characters)<input name="password" type="password" autocomplete="new-password" required minlength="8"></label>
+      <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" required></label>
+      <button class="btn coral wide">Create account</button>
+      <p class="links"><a href="#" data-go="login">I already have an account</a></p>
+    </form>
+    <form id="form-forgot" data-form="forgot" hidden>
+      <label>Account email<input name="email" type="email" required></label>
+      <button class="btn coral wide">Send reset link</button>
+      <p class="links"><a href="#" data-go="login">Back to log in</a></p>
+    </form>
+    <form id="form-reset" data-form="reset" hidden>
+      <label>New password<input name="password" type="password" minlength="8" required></label>
+      <label>Confirm new password<input name="confirm" type="password" required></label>
+      <button class="btn coral wide">Set new password</button>
+    </form>
+    <p id="auth-msg" class="msg" role="alert"></p>
+    <a class="links" href="#" data-go="welcome">← Back</a>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="view-app" class="view app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo sm" viewBox="0 0 64 72"><path d="M32 3 6 13v22c0 17 11 29 26 34 15-5 26-17 26-34V13z" fill="#0b1a3d" stroke="#e8f0ff" stroke-width="3"/><circle cx="33" cy="22" r="4.5" fill="#e8f0ff"/><path d="M30 30l-6 14m6-14 8 6 6 2m-14 0 6 7-2 12m2-19-8 19" stroke="#e8f0ff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+      <div><b>SafeRoute</b> – Bengaluru<br><i>Walk Smart. Walk Safe.</i></div>
+    </div>
+    <div class="searchbar">
+      <div class="loc"><span class="pin blue">●</span><input id="src-in" placeholder="Source" aria-label="Source"><button class="mini" id="src-gps" title="Use my current location">⌖</button><ul class="ac"></ul></div>
+      <div class="loc"><span class="pin red">●</span><input id="dst-in" placeholder="Destination in Bengaluru" aria-label="Destination"><ul class="ac"></ul></div>
+      <button class="btn coral" id="find-top">🔍 Find Safest Routes</button>
+    </div>
+    <div class="user">
+      <button class="usrbtn" id="user-btn" aria-haspopup="true"><span class="avatar">👤</span><span id="hello">Hello</span> ▾</button>
+      <div class="menu" id="user-menu" hidden>
+        <button data-act="profile">Profile</button><button data-act="admin" id="admin-link" hidden>Admin dashboard</button><button data-act="logout">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <nav class="rail" aria-label="Actions">
+      <button class="railbtn" data-act="emergency"><span class="ic red">🚨</span>Emergency Alert</button>
+      <button class="railbtn" data-act="report"><span class="ic amber">⚠️</span>Report Incident</button>
+      <button class="railbtn" data-act="share"><span class="ic blue">🔗</span>Share Location</button>
+      <button class="railbtn" data-act="review"><span class="ic gold">⭐</span>Review Route</button>
+    </nav>
+
+    <div class="center">
+      <div class="mapwrap">
+        <div id="map" aria-label="Map of Bengaluru"></div>
+        <button class="locate" id="map-locate" title="Show my location">➤</button>
+        <div id="navbar" class="navbar" hidden><span id="nav-text"></span><button class="btn small ghost" id="nav-stop">Stop</button></div>
+        <div id="pickhint" class="navbar" hidden>Click the map to set the report location</div>
+      </div>
+      <section class="card details" id="details">
+        <h3>📊 Route Details</h3>
+        <div class="dgrid" id="dgrid"><p class="muted">Search for a route to see its safety details.</p></div>
+      </section>
+      <div class="legend card">
+        <span><i class="dot g"></i>Safe (0–30)</span><span><i class="dot y"></i>Moderate (31–60)</span><span><i class="dot r"></i>Danger (61–100)</span>
+        <span class="sep"></span><span>💥 Accident</span><span>💡 Lighting</span><span>🚧 Footpath</span><span>⚠️ Public report</span>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section class="card opts"><h3>Route Options</h3><div id="routes"><p class="muted">No routes yet. Enter a destination and press Find Safest Routes.</p></div></section>
+      <button class="btn coral wide big" id="select-route" disabled>✔ Select Route</button>
+      <section class="card why"><b>💡 Why this route?</b><p id="why" class="muted">Safety reasons appear here.</p><p id="datanote" class="tiny"></p></section>
+    </aside>
+  </main>
+
+  <!-- dedicated route-search screen -->
+  <div id="search-screen" class="searchscreen">
+    <form class="card ss" id="ss-form">
+      <h2>Where are you walking?</h2>
+      <p class="muted">Pick a start point and a destination in Bengaluru.</p>
+      <label>Source
+        <div class="loc big"><span class="pin blue">●</span><input id="s-src" placeholder="Type a place, or use your location"><ul class="ac"></ul></div>
+      </label>
+      <button type="button" class="btn ghost wide" id="s-gps">⌖ Use my current location</button>
+      <p id="gps-msg" class="msg"></p>
+      <label>Destination
+        <div class="loc big"><span class="pin red">●</span><input id="s-dst" placeholder="e.g. MG Road, Bengaluru"><ul class="ac"></ul></div>
+      </label>
+      <label>Walking time
+        <select id="s-time"><option value="now">Now (use current time)</option><option value="12">Daytime (12:00)</option><option value="22">Night (22:00)</option></select>
+      </label>
+      <button class="btn coral wide big" id="s-find">FIND SAFEST ROUTES</button>
+      <a href="#" class="links" id="s-skip">Skip to map</a>
+    </form>
+  </div>
+</section>
+
+<!-- MODALS -->
+<div class="modal" id="modal" hidden><div class="card mbox" role="dialog" aria-modal="true"><button class="x" id="m-close" aria-label="Close">✕</button><div id="m-body"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

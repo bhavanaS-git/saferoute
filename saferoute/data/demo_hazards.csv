@@ -1,0 +1,30 @@
+category,description,lat,lng,location_name,reported_on
+accident,DEMO: illustrative accident-prone junction,12.9742,77.6038,Near Trinity Circle (approx.),2025-01-10
+accident,DEMO: illustrative accident-prone junction,12.9759,77.5993,Near Cubbon Road (approx.),2025-01-10
+accident,DEMO: illustrative accident-prone junction,12.9783,77.6081,Near Brigade Road end (approx.),2025-01-10
+accident,DEMO: illustrative accident-prone junction,12.9784,77.5710,Near Majestic (approx.),2025-01-10
+accident,DEMO: illustrative accident-prone junction,12.9352,77.6245,Koramangala (approx.),2025-01-10
+accident,DEMO: illustrative accident-prone junction,12.9784,77.6408,Indiranagar (approx.),2025-01-10
+poor_lighting,DEMO: dim street section,12.9724,77.5981,Near UB City (approx.),2025-02-03
+poor_lighting,DEMO: dim street section,12.9731,77.6004,Kasturba Road (approx.),2025-02-03
+poor_lighting,DEMO: dim street section,12.9768,77.6049,Near MG Road (approx.),2025-02-03
+poor_lighting,DEMO: dim street section,12.9701,77.6012,Richmond Road (approx.),2025-02-03
+poor_lighting,DEMO: dim street section,12.9805,77.6021,Cubbon Park edge (approx.),2025-02-03
+poor_lighting,DEMO: dim street section,12.9745,77.5865,Near Town Hall (approx.),2025-02-03
+poor_lighting,DEMO: dim street section,12.9660,77.5950,Near Lalbagh Road (approx.),2025-02-03
+streetlight_failure,DEMO: streetlight not working,12.9712,77.6027,Residency Road (approx.),2025-03-15
+streetlight_failure,DEMO: streetlight not working,12.9774,77.6030,Near Cubbon Road (approx.),2025-03-15
+streetlight_failure,DEMO: streetlight not working,12.9692,77.5965,Near Vittal Mallya Road (approx.),2025-03-15
+streetlight_failure,DEMO: streetlight not working,12.9820,77.6000,Cubbon Park (approx.),2025-03-15
+damaged_footpath,DEMO: broken paving slabs,12.9734,77.5974,Near UB City (approx.),2025-04-01
+damaged_footpath,DEMO: broken paving slabs,12.9750,77.6021,Kasturba Road (approx.),2025-04-01
+damaged_footpath,DEMO: broken paving slabs,12.9728,77.6049,Near Trinity (approx.),2025-04-01
+damaged_footpath,DEMO: broken paving slabs,12.9790,77.6060,Near Brigade Road (approx.),2025-04-01
+damaged_footpath,DEMO: broken paving slabs,12.9680,77.6000,Richmond Circle (approx.),2025-04-01
+pothole,DEMO: pothole on walking edge,12.9719,77.6003,Near Kasturba Road (approx.),2025-04-20
+pothole,DEMO: pothole on walking edge,12.9762,77.6069,MG Road (approx.),2025-04-20
+pothole,DEMO: pothole on walking edge,12.9809,77.5980,Near Cubbon Park (approx.),2025-04-20
+pothole,DEMO: pothole on walking edge,12.9640,77.5990,Near Lalbagh Road (approx.),2025-04-20
+unsafe_area,DEMO: area reported as isolated after dark,12.9795,77.5960,Cubbon Park side (approx.),2025-05-05
+unsafe_area,DEMO: area reported as isolated after dark,12.9689,77.6040,Near Richmond Road (approx.),2025-05-05
+other,DEMO: construction obstruction,12.9741,77.6075,Near MG Road (approx.),2025-05-20
